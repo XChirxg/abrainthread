@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aBrainThread - Free AI Response Visualizers | Transform AI Text into Beautiful Formats</title>
+    <meta name="description" content="Free tools to visualize AI responses. Transform ChatGPT, Claude, and other AI outputs into presentations, timelines, and interactive formats. No registration required.">
+    <meta name="keywords" content="AI visualization tools, ChatGPT formatter, AI response visualizer, free presentation maker, timeline creator">
+    <meta name="author" content="Chinurag">
+    
+    <!-- Firebase Config -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBnbhVUuziY6zdcatxfj_Eg-dk_fJf86wU",
+            authDomain: "abrainthread.firebaseapp.com",
+            projectId: "abrainthread",
+            storageBucket: "abrainthread.firebasestorage.app",
+            messagingSenderId: "395630058261",
+            appId: "1:395630058261:web:5b7630ab2f470b3edb671c"
+        };
+        window.firebaseApp = initializeApp(firebaseConfig);
+    </script>
+    
+    <!-- Google Ads -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4271782578904048" crossorigin="anonymous"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+        
+        .tool-card {
+            background: var(--bg-color);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), #8b5cf6);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tool-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--accent-color);
+        }
+        
+        .tool-title {
+            font-family: var(--heading-font);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+        
+        .tool-description {
+            font-size: 15px;
+            color: var(--secondary-text);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 48px;
+        }
+        
+        .how-it-works {
+            background: var(--hover-color);
+            padding: 60px 0;
+            margin: 80px 0 60px 0;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: 24px;
+            background: var(--bg-color);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            font-family: var(--ui-font);
+            font-weight: 700;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        
+        .step-title {
+            font-family: var(--heading-font);
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+        
+        .step-description {
+            color: var(--secondary-text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .features-section {
+            margin: 60px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 24px 16px;
+        }
+        
+        .feature-icon {
+            font-size: 36px;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+        }
+        
+        .feature-title {
+            font-family: var(--heading-font);
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        .feature-description {
+            color: var(--secondary-text);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        
+        .convenience-note {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 24px 0;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .contact-section {
+            text-align: center;
+            margin: 80px 0 40px;
+            padding: 40px 20px;
+            background: var(--hover-color);
+            border-radius: 16px;
+        }
+        
+        .contact-title {
+            font-family: var(--heading-font);
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+        
+        .contact-description {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin: 32px 0;
+            }
+            
+            .tool-card {
+                padding: 24px;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation" id="backgroundAnimation"></div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">aBrainThread</a>
+            <div class="nav-controls">
+                <button class="btn btn-small btn-secondary" onclick="toggleApiModal()" title="Optional: Add API for instant generation">
+                    <i class="fas fa-bolt"></i>
+                    Quick Setup
+                </button>
+                <button class="btn btn-small" onclick="toggleTheme()" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="free-badge">100% Free • No Registration • Transform AI Responses</div>
+                    <h1>AI Response Visualizers</h1>
+                    <p>Transform plain AI text into beautiful presentations, interactive timelines, and professional formats. Works with any AI tool - ChatGPT, Claude, Gemini, and more.</p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="scrollToTools()">
+                            <i class="fas fa-play"></i>
+                            Start Creating
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <div class="section-container">
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">Simple 3-step process to transform AI responses</p>
+                    
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title">Get Template</h3>
+                            <p class="step-description">Choose a tool and get a ready-to-use prompt template for your AI assistant</p>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title">Use Any AI</h3>
+                            <p class="step-description">Copy the template to ChatGPT, Claude, Gemini, or any AI tool and get structured response</p>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title">Visualize</h3>
+                            <p class="step-description">Paste the AI response back here to create beautiful visualizations instantly</p>
+                        </div>
+                    </div>
+                    
+                    <div class="convenience-note">
+                        <strong>Optional:</strong> Add your free Google API key for instant generation without copy-pasting. Your key stays private and secure in your browser.
+                    </div>
+                </div>
+            </section>
+
+            <section class="tools-section" id="tools">
+                <div class="section-container">
+                    <h2 class="section-title">Visualization Tools</h2>
+                    <p class="section-subtitle">Transform AI text into professional formats</p>
+                    
+                    <div class="tools-grid">
+                        <div class="tool-card" onclick="launchTool('prastuti')">
+                            <div class="tool-icon">
+                                <i class="fas fa-presentation"></i>
+                            </div>
+                            <h3 class="tool-title">Prastuti</h3>
+                            <p class="tool-description">Convert AI responses into professional presentation slides with automatic formatting and design.</p>
+                            <button class="btn btn-primary btn-small">
+                                <i class="fas fa-external-link-alt"></i>
+                                Open Tool
+                            </button>
+                        </div>
+
+                        <div class="tool-card" onclick="launchTool('samayrekha')">
+                            <div class="tool-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <h3 class="tool-title">Samayrekha</h3>
+                            <p class="tool-description">Transform timeline data into beautiful interactive visualizations with dates, events, and periods.</p>
+                            <button class="btn btn-primary btn-small">
+                                <i class="fas fa-external-link-alt"></i>
+                                Open Tool
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="section-container">
+                    <h2 class="section-title">Why Choose aBrainThread?</h2>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h3 class="feature-title">Works with Any AI</h3>
+                            <p class="feature-description">Compatible with ChatGPT, Claude, Gemini, and any AI tool</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <h3 class="feature-title">Completely Free</h3>
+                            <p class="feature-description">All tools free forever with no hidden costs or limitations</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-slash"></i>
+                            </div>
+                            <h3 class="feature-title">No Account Needed</h3>
+                            <p class="feature-description">Start using immediately without registration or personal info</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h3 class="feature-title">Export & Share</h3>
+                            <p class="feature-description">Download as PDF, share links, or export in multiple formats</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Mobile Friendly</h3>
+                            <p class="feature-description">Works perfectly on phones, tablets, and desktop computers</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Privacy First</h3>
+                            <p class="feature-description">Your data stays on your device - no tracking or data collection</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="contact-section">
+                <h3 class="contact-title">Need a Specific Visualizer?</h3>
+                <p class="contact-description">We regularly add new tools based on user needs</p>
+                <a href="mailto:xchirxg@gmail.com?subject=New Visualizer Request - aBrainThread&body=Hi,%0A%0AI would like to request a new visualization tool:%0A%0ATool Name: [What should it be called?]%0ADescription: [What should this tool visualize?]%0AUse Case: [How would you use this tool?]%0AExample: [Any specific example of input/output?]%0A%0AThanks!" 
+                   class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    Request New Tool
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">aBrainThread</div>
+            <p class="footer-description">Free AI response visualizers for everyone</p>
+            <div class="footer-bottom">
+                <p>&copy; 2024 aBrainThread. Created by <a href="https://www.google.com/search?q=chinurag" target="_blank">Chinurag</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Optional API Setup Modal (Low Priority) -->
+    <div class="modal" id="apiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-bolt"></i> Quick Generation Setup</h3>
+                <button class="close-btn" onclick="closeApiModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="api-explanation">
+                <p><strong>Default Mode:</strong> Get templates → Use with any AI tool → Paste responses back</p>
+                <p><strong>Quick Mode:</strong> Add your Google API key for instant generation (optional convenience)</p>
+            </div>
+
+            <div class="api-provider-section">
+                <h4>Google Gemini API (Free Tier Available)</h4>
+                <p class="api-note">Free quota: 15 requests/minute, 1500/day. Premium usage unlikely for typical use.</p>
+                
+                <div class="form-group">
+                    <label for="geminiApiKey">API Key (Optional):</label>
+                    <input type="password" id="geminiApiKey" placeholder="Leave empty to use default template mode">
+                </div>
+                
+                <p class="get-key-link">
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        Get Free API Key
+                    </a>
+                </p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="saveApiKey()">
+                    <i class="fas fa-save"></i>
+                    Save
+                </button>
+                <button class="btn btn-secondary" onclick="testApi()" id="testApiBtn">
+                    <i class="fas fa-flask"></i>
+                    Test
+                </button>
+            </div>
+
+            <div class="security-notice">
+                <h4><i class="fas fa-info-circle"></i> Privacy Info</h4>
+                <ul>
+                    <li>API key stored locally in your browser only</li>
+                    <li>Tools work perfectly without any API key</li>
+                    <li>No data collection or tracking</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    
+    <script>
+        function scrollToTools() {
+            document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function launchTool(toolName) {
+            const baseUrl = window.location.origin;
+            const toolUrls = {
+                'prastuti': `${baseUrl}/prastuti.html`,
+                'samayrekha': `${baseUrl}/samayrekha.html`
+            };
+            
+            if (toolUrls[toolName]) {
+                window.open(toolUrls[toolName], '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
